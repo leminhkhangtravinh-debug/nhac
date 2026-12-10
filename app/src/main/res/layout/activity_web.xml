@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/webRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+            <TextView android:id="@+id/webClose" android:layout_width="40dp" android:layout_height="40dp"
+                android:gravity="center" android:background="@drawable/bg_chip" android:text="✕"
+                android:textColor="#fff" android:textSize="17sp" android:focusable="true" android:clickable="true" />
+            <TextView android:id="@+id/webTitle" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#fff"
+                android:textSize="18sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/webReload" android:layout_width="40dp" android:layout_height="40dp"
+                android:gravity="center" android:background="@drawable/bg_chip" android:text="⟳"
+                android:textColor="#fff" android:textSize="18sp" android:focusable="true" android:clickable="true" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="3dp" android:max="100" />
+        <WebView android:id="@+id/web" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>

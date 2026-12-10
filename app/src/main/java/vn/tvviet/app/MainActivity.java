@@ -94,6 +94,7 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
 
     private void setChannels(List<Channel> list) {
         all.clear();
+        all.addAll(BuiltIn.list());
         all.addAll(list);
         currentGroup = ALL;
         buildGroups();
@@ -135,6 +136,8 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
         }
     }
 
+    static String favKey(Channel c) { return c.web ? "web:" + c.name : c.url; }
+
     private static String norm(String s) {
         String n = Normalizer.normalize(s == null ? "" : s, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "").replace('đ', 'd').replace('Đ', 'D');
@@ -146,13 +149,13 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
         String q = norm(search.getText().toString());
         List<Channel> out = new ArrayList<>();
         for (Channel c : all) {
-            if (FAV.equals(currentGroup) && !favs.contains(c.url)) continue;
+            if (FAV.equals(currentGroup) && !favs.contains(favKey(c))) continue;
             if (!ALL.equals(currentGroup) && !FAV.equals(currentGroup) && !currentGroup.equals(c.group)) continue;
             if (!q.isEmpty() && !norm(c.name).contains(q)) continue;
             out.add(c);
         }
         adapter.submit(out, favs);
-        if (all.isEmpty()) {
+        if (false) {
             empty.setText("Chưa có danh sách kênh.\n\nBấm “+ Danh sách” để dán link M3U\nhoặc chọn file .m3u trong máy.\n\nBấm “Miễn phí” để mở VTVgo, FPT Play, TV360…");
             empty.setVisibility(View.VISIBLE);
         } else if (out.isEmpty()) {
@@ -169,6 +172,18 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
     public void onPlay(int position) {
         List<Channel> items = adapter.getItems();
         if (position < 0 || position >= items.size()) return;
+        Channel ch = items.get(position);
+        if (ch.web) {
+            Intent w = new Intent(this, WebActivity.class);
+            w.putExtra("url", ch.url);
+            w.putExtra("name", ch.name);
+            startActivity(w);
+            return;
+        }
+        List<Channel> streams = new ArrayList<>();
+        for (Channel c : items) if (!c.web) streams.add(c);
+        position = streams.indexOf(ch);
+        items = streams;
         PlayerActivity.playlist = new ArrayList<>(items);
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra("index", position);
@@ -177,7 +192,7 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
 
     @Override
     public void onToggleFav(Channel c) {
-        boolean on = store.toggleFav(c.url);
+        boolean on = store.toggleFav(favKey(c));
         Toast.makeText(this, on ? "Đã thêm vào Yêu thích" : "Đã bỏ khỏi Yêu thích", Toast.LENGTH_SHORT).show();
         refresh();
     }
@@ -190,7 +205,7 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
         opts.add("📁  Chọn file .m3u trong máy");
         boolean hasUrl = !store.getUrl().isEmpty();
         if (hasUrl) opts.add("🔄  Cập nhật lại từ link đã lưu");
-        if (!all.isEmpty()) opts.add("🗑  Xoá danh sách hiện tại");
+        if (all.size() > BuiltIn.list().size()) opts.add("🗑  Xoá danh sách M3U đã nạp");
         new AlertDialog.Builder(this)
                 .setTitle("Danh sách kênh")
                 .setItems(opts.toArray(new String[0]), (d, w) -> {

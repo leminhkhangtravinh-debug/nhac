@@ -46,10 +46,22 @@ public class ChannelAdapter extends RecyclerView.Adapter<ChannelAdapter.VH> {
     public void onBindViewHolder(@NonNull VH h, int pos) {
         Channel c = items.get(pos);
         h.name.setText(c.name);
-        h.group.setText(c.group);
-        boolean fav = favs != null && favs.contains(c.url);
+        h.group.setText(c.web ? "▶ Xem trên " + c.userAgent : c.group);
+        boolean fav = favs != null && favs.contains(MainActivity.favKey(c));
         h.star.setText(fav ? "★" : "☆");
-        if (c.logo != null && !c.logo.isEmpty()) {
+        if (c.web) {
+            Glide.with(h.logo).clear(h.logo);
+            h.logo.setImageDrawable(null);
+            h.logo.setBackgroundResource(R.drawable.bg_chip_sel);
+            h.logoText.setVisibility(android.view.View.VISIBLE);
+            h.logoText.setText(c.name.length() > 6 ? c.name.substring(0, 6) : c.name);
+        } else {
+            h.logo.setBackgroundResource(R.drawable.bg_logo);
+            h.logoText.setVisibility(android.view.View.GONE);
+        }
+        if (c.web) {
+            // logo chữ
+        } else if (c.logo != null && !c.logo.isEmpty()) {
             Glide.with(h.logo).load(c.logo).placeholder(R.drawable.ic_tv).error(R.drawable.ic_tv).into(h.logo);
         } else {
             Glide.with(h.logo).clear(h.logo);
@@ -64,13 +76,14 @@ public class ChannelAdapter extends RecyclerView.Adapter<ChannelAdapter.VH> {
 
     static class VH extends RecyclerView.ViewHolder {
         final ImageView logo;
-        final TextView name, group, star;
+        final TextView name, group, star, logoText;
         VH(View v) {
             super(v);
             logo = v.findViewById(R.id.logo);
             name = v.findViewById(R.id.name);
             group = v.findViewById(R.id.group);
             star = v.findViewById(R.id.star);
+            logoText = v.findViewById(R.id.logoText);
         }
     }
 }
