@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#0B0F1A</color>
+    <color name="card">#161C2C</color>
+    <color name="chip">#1F2740</color>
+    <color name="accent">#E53935</color>
+    <color name="gold">#FFC93C</color>
+    <color name="text">#FFFFFF</color>
+    <color name="sub">#8A93AD</color>
+</resources>

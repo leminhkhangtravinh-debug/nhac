@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="14dp" android:paddingBottom="8dp">
+        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/ic_tv" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:text="TV Việt" android:textColor="@color/text"
+            android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:id="@+id/btnFree" android:layout_width="wrap_content" android:layout_height="38dp"
+            android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/bg_chip" android:text="Miễn phí" android:textColor="@color/gold"
+            android:textStyle="bold" android:focusable="true" android:clickable="true" />
+        <TextView android:id="@+id/btnAdd" android:layout_width="wrap_content" android:layout_height="38dp"
+            android:layout_marginStart="8dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:background="@drawable/bg_chip_sel" android:text="+ Danh sách" android:textColor="@color/text"
+            android:textStyle="bold" android:focusable="true" android:clickable="true" />
+    </LinearLayout>
+
+    <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="46dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="4dp"
+        android:background="@drawable/bg_card" android:hint="🔍  Tìm kênh (VTV1, HTV7, VTC…)"
+        android:textColorHint="@color/sub" android:textColor="@color/text" android:paddingStart="16dp"
+        android:paddingEnd="16dp" android:singleLine="true" android:imeOptions="actionSearch" android:textSize="15sp" />
+
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:layout_marginTop="10dp">
+        <LinearLayout android:id="@+id/groupBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" />
+    </HorizontalScrollView>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="6dp">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="16dp"
+            android:clipToPadding="false" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="32dp"
+            android:textColor="@color/sub" android:textSize="15sp" android:lineSpacingExtra="6dp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
